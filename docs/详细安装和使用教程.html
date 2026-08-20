@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Codex 对镜自拍技能安装、单件生成、批量生成与 OMNI Flash 视频提示词小白教程。">
+  <title>对镜自拍安装和详细使用教程｜小白版</title>
+  <style>
+    :root{
+      --blue:#1769e0;--green:#078a70;--ink:#14213a;--muted:#56657d;
+      --line:#d7e1ef;--paper:#f4f8ff;--panel:#fff;--deep:#0d1b36;
+      --blue-soft:#e8f1ff;--green-soft:#ddf6ee;--warn:#a33b45;
+      --shadow:0 16px 44px rgba(21,55,103,.10)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#edf5ff 0,#fff 680px);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+    button,a{font:inherit}
+    a{color:var(--blue)}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b4fb8;outline-offset:3px}
+    .wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff}
+    nav{display:flex;gap:6px;flex-wrap:wrap}
+    nav a{padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--muted)}
+    nav a:hover{background:var(--blue-soft);color:var(--blue)}
+    .hero{padding:46px 0 34px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--green-soft);color:#066e5a;font-size:13px;font-weight:800}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+    h1{max-width:900px;margin:18px 0 18px;font-size:clamp(39px,7vw,76px);line-height:1.02;letter-spacing:-.045em}
+    .lead{max-width:790px;margin:0;color:var(--muted);font-size:clamp(18px,2.3vw,23px)}
+    .meaning{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .meaning span{padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+    .meaning i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+    .blue{background:var(--blue)}.green{background:var(--green)}
+
+    .movie{margin:20px auto 72px;padding:16px;border-radius:26px;background:var(--deep);box-shadow:0 24px 65px rgba(13,27,54,.24)}
+    .screen{position:relative;min-height:470px;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 75% 15%,#e3efff,#f8fbff 52%,#eef5ff)}
+    .scene{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:44px 52px 76px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .38s ease,transform .38s ease}
+    .scene.active{opacity:1;visibility:visible;transform:none}
+    .scene-copy{position:relative;z-index:2}
+    .kicker{color:var(--blue);font-size:13px;font-weight:850;letter-spacing:.08em}
+    .scene h2{margin:10px 0;font-size:clamp(29px,4vw,48px);line-height:1.08}
+    .scene p{max-width:520px;margin:0;color:var(--muted);font-size:18px}
+    .scene-visual{height:310px;display:grid;place-items:center}
+    .scene svg{width:100%;height:100%;overflow:visible}
+    .caption{position:absolute;left:50%;bottom:15px;translate:-50% 0;width:min(760px,calc(100% - 28px));padding:10px 14px;border-radius:10px;background:rgba(13,27,54,.92);color:#fff;text-align:center;font-weight:700}
+    .controls{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 3px 0;color:#fff}
+    .controls button{border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;padding:8px 13px;cursor:pointer}
+    .controls button:hover{background:rgba(255,255,255,.16)}
+    .playgroup{display:flex;gap:8px}
+    .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+    .timeline button{height:14px;padding:0;border:0;border-radius:99px;background:#34415d;position:relative;overflow:hidden}
+    .timeline button::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+    .timeline button.done::after{transform:scaleX(1)}
+    .timeline button.active::after{animation:fill 4.8s linear forwards}
+    .movie.paused .timeline button.active::after{animation-play-state:paused}
+    .movie.reduced .timeline button.active::after{animation:none;transform:scaleX(1)}
+    @keyframes fill{to{transform:scaleX(1)}}
+    .counter{min-width:46px;text-align:right;color:#cad5e8;font-variant-numeric:tabular-nums}
+
+    .section{padding:68px 0}
+    .section-head{display:grid;grid-template-columns:1fr .7fr;gap:30px;align-items:end;margin-bottom:28px}
+    .section-head h2{margin:0;font-size:clamp(32px,4.5vw,50px);line-height:1.08;letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--muted)}
+    .step{display:grid;grid-template-columns:74px minmax(0,1fr) 345px;gap:25px;align-items:center;padding:27px;margin:15px 0;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow)}
+    .step>div:nth-child(2),.art{min-width:0}
+    .num{align-self:start;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--blue);color:#fff;font-size:23px;font-weight:900}
+    .step h3{margin:0 0 8px;font-size:23px;line-height:1.3}
+    .step p{margin:6px 0;color:var(--muted)}
+    .step ul{padding-left:20px;margin:11px 0}
+    .step li{margin:5px 0}
+    .art{min-height:216px;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--paper);display:grid;place-items:center}
+    .art svg{width:100%;height:205px}
+    .draw{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .draw-g{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .soft-b{fill:var(--blue-soft)}.soft-g{fill:var(--green-soft)}
+    .svgtext{font:700 13px system-ui;fill:#233653}
+    .path,.prompt{max-width:100%;overflow:auto;border-radius:11px}
+    .path{padding:12px 14px;background:#10213d;color:#edf4ff;white-space:nowrap;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .prompt{margin:10px 0;padding:13px 15px;border-left:4px solid var(--blue);background:var(--blue-soft);color:#1f467f;font-weight:700}
+    .ok{display:inline-flex;align-items:center;gap:7px;color:#06705b!important;font-weight:800}
+    .ok::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green-soft)}
+    .plain{padding:16px 18px;border-radius:14px;background:var(--green-soft);color:#075f4e}
+    .plain b{color:#054d40}
+    .grid2,.grid3{display:grid;gap:15px}
+    .grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}
+    .info{padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .info h3{margin:0 0 7px;font-size:20px}
+    .info p{margin:5px 0;color:var(--muted)}
+    .tree{padding:17px;border-radius:13px;background:#10213d;color:#edf4ff;white-space:pre;overflow:auto;font:14px/1.62 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .commands{display:grid;gap:11px}
+    .command{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .command b{display:block;margin-bottom:7px;color:var(--blue)}
+    .command code{display:block;overflow:auto;color:var(--ink);white-space:pre-wrap}
+    .rules{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+    .rules span{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+    .warn{color:var(--warn)!important;font-weight:800}
+    .finish{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:56px auto 76px;padding:32px;border-radius:23px;background:var(--deep);color:#fff}
+    .finish h2{margin:0 0 5px;font-size:31px}.finish p{margin:0;color:#c7d3e7}
+    .finish code{display:block;max-width:440px;padding:14px;border-radius:11px;background:#fff;color:var(--deep);font-weight:800}
+    footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media(max-width:880px){
+      .scene{grid-template-columns:1fr;padding:30px 32px 68px}.scene-copy{align-self:start}.scene-visual{height:220px;margin-top:155px}
+      .step{grid-template-columns:58px 1fr}.art{grid-column:2}.section-head{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.finish{display:block}.finish code{margin-top:16px}
+    }
+    @media(max-width:620px){
+      nav{display:none}.hero{padding-top:24px}.movie{padding:9px;border-radius:18px;margin-bottom:45px}.screen{min-height:555px}
+      .scene{padding:24px 19px 72px}.scene p{font-size:16px}.scene-visual{height:205px;margin-top:205px}
+      .controls{grid-template-columns:1fr}.counter{display:none}.timeline{order:-1}.playgroup{justify-content:space-between}
+      .section{padding:50px 0}.step{grid-template-columns:1fr;padding:20px}.art{grid-column:1}.num{width:46px;height:46px;border-radius:13px}
+      .grid2{grid-template-columns:1fr}.finish{padding:24px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}.scene{transition:none}.timeline button.active::after{animation:none;transform:scaleX(1)}
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <div class="brand"><span class="mark" aria-hidden="true">镜</span><span>Codex 对镜自拍教程</span></div>
+    <nav aria-label="页内导航"><a href="#install">安装</a><a href="#single">单件</a><a href="#video">视频提示词</a><a href="#batch">批量</a><a href="#check">检查</a></nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <span class="eyebrow">不用写代码 · 跟着做就行</span>
+      <h1>对镜自拍<br>安装和详细使用教程</h1>
+      <p class="lead">安装一次。以后上传产品图、模特图和场景图，再发一句指令，就能生成两张手机挡脸全身对镜自拍。</p>
+      <div class="meaning"><span><i class="blue"></i>蓝色＝你要操作</span><span><i class="green"></i>绿色＝完成或检查通过</span></div>
+    </section>
+
+    <section class="wrap movie" id="demo" aria-label="六幕自动播放教程" aria-roledescription="教程动画">
+      <div class="screen">
+        <article class="scene active" data-caption="第1幕：把 generate-mirror-selfies 整个文件夹复制到个人技能目录。">
+          <div class="scene-copy"><div class="kicker">01 · 安装</div><h2>复制一个文件夹<br>就安装好了</h2><p>不要只复制 SKILL.md。要复制整个技能文件夹。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="复制技能文件夹到 Codex"><rect x="42" y="72" width="145" height="132" rx="16" class="soft-b"/><path class="draw" d="M57 101h43l14 15h60v75H57z"/><text x="70" y="155" class="svgtext">技能文件夹</text><path class="draw-g" d="M204 140h68m-19-20 20 20-20 20"/><rect x="289" y="43" width="100" height="194" rx="18" fill="#fff" stroke="#078a70" stroke-width="3"/><path class="draw-g" d="M307 81h64M307 107h64M307 133h48"/><circle cx="339" cy="205" r="13" class="soft-g"/><path class="draw-g" d="m332 205 5 5 10-12"/></svg></div>
+          <div class="caption"></div>
+        </article>
+        <article class="scene" data-caption="第2幕：准备产品、模特、场景三类参考图。上传顺序不重要。">
+          <div class="scene-copy"><div class="kicker">02 · 准备图片</div><h2>三类图片<br>各管一件事</h2><p>产品锁衣服，模特锁人物，场景锁房间。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="三类参考图片"><g transform="translate(18 55)"><rect width="118" height="166" rx="15" fill="#fff" stroke="#1769e0" stroke-width="3"/><path class="draw" d="M35 44h48l11 31-16 9-6-18v70H46V66l-6 18-16-9z"/><text x="34" y="154" class="svgtext">产品图</text></g><g transform="translate(156 42)"><rect width="118" height="166" rx="15" fill="#fff" stroke="#1769e0" stroke-width="3"/><circle cx="59" cy="57" r="27" class="soft-b"/><path class="draw" d="M34 61c3-30 47-39 53-4M26 138c4-34 62-43 68 0"/><text x="34" y="154" class="svgtext">模特图</text></g><g transform="translate(294 55)"><rect width="118" height="166" rx="15" fill="#fff" stroke="#1769e0" stroke-width="3"/><path class="draw" d="M17 120V48h83v72M29 120V82h26v38M67 72h22v48"/><circle cx="82" cy="58" r="11" class="soft-g"/><text x="34" y="154" class="svgtext">场景图</text></g></svg></div>
+          <div class="caption"></div>
+        </article>
+        <article class="scene" data-caption="第3幕：上传三类图片，发送固定指令，生成两张全身挡脸自拍。">
+          <div class="scene-copy"><div class="kicker">03 · 生成图片</div><h2>上传完成<br>只发一句话</h2><p>系统按画面内容识别三张图，不靠文件名猜。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="手机挡脸全身自拍"><rect x="92" y="19" width="245" height="262" rx="25" fill="#fff" stroke="#1769e0" stroke-width="3"/><path class="draw" d="M171 88c7-46 82-48 90 0M179 106c-8 48-17 98-25 145h123c-9-47-17-97-26-145M196 72V51h39v49h-39zM181 113l-35 63M250 113l43 53"/><path class="draw-g" d="m311 48 10 10 19-24"/><text x="126" y="269" class="svgtext">手机挡脸 · 头到鞋</text></svg></div>
+          <div class="caption"></div>
+        </article>
+        <article class="scene" data-caption="第4幕：成图不满意就指出一个具体问题，让 Codex 只改那个问题。">
+          <div class="scene-copy"><div class="kicker">04 · 修改</div><h2>哪里不对<br>就说哪里</h2><p>例：Kaftan 加长到离地 1–2 厘米，只露鞋头。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="修改服装长度"><path class="draw" d="M148 55c7-31 65-31 73 0M160 73l-33 169h116L210 73M171 51V31h29v46h-29z"/><path class="draw-g" d="M279 78v151m-12-15 12 15 12-15M266 94l13-16 13 16"/><path class="draw-g" d="M116 247h144"/><text x="269" y="258" class="svgtext">离地 1–2 cm</text></svg></div>
+          <div class="caption"></div>
+        </article>
+        <article class="scene" data-caption="第5幕：图片满意后，再要中文和 OMNI Flash 英文视频提示词。">
+          <div class="scene-copy"><div class="kicker">05 · 视频提示词</div><h2>图片先满意<br>再让它动</h2><p>默认中幅度动作、真实走动位移、中等跟随、8 秒。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="从图片得到视频提示词"><rect x="39" y="52" width="126" height="181" rx="17" fill="#fff" stroke="#1769e0" stroke-width="3"/><path class="draw" d="M81 98c4-30 44-30 49 0M87 110l-16 80h61l-15-80M96 88V68h22v38H96z"/><path class="draw-g" d="M182 140h55m-18-18 18 18-18 18"/><rect x="255" y="57" width="136" height="169" rx="17" class="soft-g"/><path class="draw-g" d="M280 86h82M280 112h69M280 138h82M280 164h56"/><circle cx="323" cy="196" r="14" fill="#fff"/><path class="draw-g" d="m318 188 13 8-13 8z"/></svg></div>
+          <div class="caption"></div>
+        </article>
+        <article class="scene" data-caption="第6幕：批量时固定一张模特图和一张场景图，产品按货号放进 products。">
+          <div class="scene-copy"><div class="kicker">06 · 批量</div><h2>多件产品<br>按货号保存</h2><p>每件产品单独锁定，分别输出 pose-1 和 pose-2。</p></div>
+          <div class="scene-visual"><svg viewBox="0 0 430 300" role="img" aria-label="批量生成并保存"><path class="draw" d="M44 51h126l16 18h196v172H44z"/><text x="69" y="101" class="svgtext">SKU-001</text><rect x="89" y="118" width="94" height="97" rx="12" class="soft-b"/><rect x="221" y="118" width="94" height="97" rx="12" class="soft-g"/><path class="draw" d="M118 151h35l12 48h-58zM250 151h35l12 48h-58z"/><text x="104" y="232" class="svgtext">pose-1</text><text x="236" y="232" class="svgtext">pose-2</text><path class="draw-g" d="M345 123v60m-19-20 19 20 19-20"/></svg></div>
+          <div class="caption"></div>
+        </article>
+      </div>
+      <div class="controls">
+        <div class="playgroup"><button type="button" id="play" aria-label="暂停动画">暂停</button><button type="button" id="replay">↻ 重播</button></div>
+        <div class="timeline" role="group" aria-label="动画进度">
+          <button type="button" aria-label="跳到第1幕"></button><button type="button" aria-label="跳到第2幕"></button><button type="button" aria-label="跳到第3幕"></button>
+          <button type="button" aria-label="跳到第4幕"></button><button type="button" aria-label="跳到第5幕"></button><button type="button" aria-label="跳到第6幕"></button>
+        </div>
+        <div class="counter" aria-live="polite">1 / 6</div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="install">
+      <div class="section-head"><h2>一、安装：只复制一次</h2><p>你的技能名称是 <b>generate-mirror-selfies</b>。安装位置固定，不需要运行安装程序。</p></div>
+      <article class="step"><div class="num">1</div><div><h3>找到安装包里的技能文件夹</h3><p>打开安装包，找到整个 <b>generate-mirror-selfies</b> 文件夹。里面应有：</p><div class="path">SKILL.md　 agents\　 references\</div><p class="ok">三个都看到才是完整技能</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="完整技能文件夹"><path class="draw" d="M38 48h101l15 17h138v108H38z"/><path class="draw-g" d="M64 91h198M64 119h139M64 147h169"/><text x="67" y="87" class="svgtext">SKILL.md</text><text x="67" y="115" class="svgtext">agents</text><text x="67" y="143" class="svgtext">references</text></svg></div></article>
+      <article class="step"><div class="num">2</div><div><h3>打开个人技能目录</h3><p>在文件资源管理器顶部地址栏粘贴：</p><div class="path">%USERPROFILE%\.codex\skills</div><p>按 Enter。目录不存在就新建。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="在资源管理器打开技能目录"><rect x="28" y="42" width="274" height="124" rx="15" fill="#fff" stroke="#1769e0" stroke-width="3"/><rect x="46" y="60" width="238" height="31" rx="8" class="soft-b"/><path class="draw" d="M59 76h178M46 112h238M61 136h90"/><path class="draw-g" d="m259 69 11 7-11 7"/></svg></div></article>
+      <article class="step"><div class="num">3</div><div><h3>复制整个文件夹</h3><p>正确结果必须是：</p><div class="path">%USERPROFILE%\.codex\skills\generate-mirror-selfies\SKILL.md</div><p class="warn">错误：generate-mirror-selfies 里面又套一个同名文件夹。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="正确复制技能文件夹"><path class="draw" d="M28 55h90l12 14h72v95H28zM128 82h83l12 14h79v68H128z"/><path class="draw-g" d="m242 51 13 13 24-29"/><text x="49" y="122" class="svgtext">skills</text><text x="147" y="130" class="svgtext">generate-mirror-selfies</text></svg></div></article>
+      <article class="step"><div class="num">4</div><div><h3>重开 Codex，测试安装</h3><p>关闭 Codex 后重新打开，新建任务，发送：</p><div class="prompt">使用 $generate-mirror-selfies</div><p class="ok">能识别技能，或要求上传三类参考图，就是安装成功</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="测试技能"><rect x="35" y="34" width="260" height="143" rx="17" fill="#fff" stroke="#1769e0" stroke-width="3"/><rect x="52" y="55" width="224" height="48" rx="10" class="soft-b"/><path class="draw" d="M66 78h176M52 125h153"/><circle cx="256" cy="143" r="18" class="soft-g"/><path class="draw-g" d="m248 143 6 6 11-14"/></svg></div></article>
+    </section>
+
+    <section class="wrap section" id="single">
+      <div class="section-head"><h2>二、单件生成：三类图 + 一句话</h2><p>上传顺序不重要。Codex 看图片内容判断谁是产品、谁是模特、谁是场景。</p></div>
+      <div class="grid3">
+        <div class="info"><h3>产品图</h3><p>正面清楚；颜色、印花、领口、袖子、下摆能看见。只有正面图，就不会编背面。</p></div>
+        <div class="info"><h3>模特图</h3><p>成年人；脸、肤色、头发清楚。戴头巾就保留，不戴就不乱加。</p></div>
+        <div class="info"><h3>场景图</h3><p>房间清楚；家具、墙色和光线完整。没有镜子也可以，系统会加入合理全身镜。</p></div>
+      </div>
+      <article class="step"><div class="num">1</div><div><h3>上传产品图、模特图、场景图</h3><p>一次全部上传。文件名随意，图片尽量清晰。</p><p class="ok">三类参考都齐了再发送指令</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="上传三类图片"><rect x="28" y="45" width="78" height="116" rx="12" fill="#fff" stroke="#1769e0" stroke-width="3"/><rect x="126" y="45" width="78" height="116" rx="12" fill="#fff" stroke="#1769e0" stroke-width="3"/><rect x="224" y="45" width="78" height="116" rx="12" fill="#fff" stroke="#1769e0" stroke-width="3"/><path class="draw" d="M51 82h32l10 31-16 8-4-14v35H61v-35l-5 14-15-8zM145 137c3-31 37-38 42 0M149 80c4-21 29-25 33 0M241 139V82h45v57M248 139v-28h17v28"/><path class="draw-g" d="m270 62 8 8 15-19"/></svg></div></article>
+      <article class="step"><div class="num">2</div><div><h3>发送完整生成指令</h3><div class="prompt">使用 $generate-mirror-selfies，生成对镜自拍整套。</div><p>“整套”＝两张 AI 成图；两张都是手机遮住全部五官、完整头部到鞋子，只更换安全站姿。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="两张对镜自拍成图"><rect x="34" y="30" width="112" height="151" rx="14" fill="#fff" stroke="#1769e0" stroke-width="3"/><rect x="184" y="30" width="112" height="151" rx="14" fill="#fff" stroke="#078a70" stroke-width="3"/><path class="draw" d="M74 70c3-20 31-20 35 0M80 78l-17 79h57l-16-79M88 65V52h18v29H88zM224 70c3-20 31-20 35 0M230 78l-12 79h57l-21-79M238 65V52h18v29h-18z"/></svg></div></article>
+      <article class="step"><div class="num">3</div><div><h3>想加条件，就写在同一句后面</h3><div class="prompt">Kaftan 加长至几乎及地，下摆离地约 1–2 厘米，完全遮住脚踝，只露鞋头，不拖地；保留原版型、花纹和前中部弧形下摆。</div><p>讲人话：只改长度，其他都不要动。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="及地 Kaftan 长度"><path class="draw" d="M118 43c4-22 55-22 60 0M126 57 89 177h119L171 57M138 41V25h27v36h-27z"/><path class="draw-g" d="M67 179h171M247 49v128m-12-15 12 15 12-15"/><text x="216" y="198" class="svgtext">1–2 cm</text></svg></div></article>
+      <div class="plain"><b>成图有问题怎么说：</b>一次只指出一个问题。例如“裤子不搭，换成深色直筒裤”“手机要完全遮住五官”“下摆再长一点，只露鞋头”。这样最容易改准。</div>
+    </section>
+
+    <section class="wrap section" id="video">
+      <div class="section-head"><h2>三、视频提示词：图片满意后再做</h2><p>Codex 只写提示词，不会自动调用收费视频模型。把提示词复制到对应平台即可。</p></div>
+      <article class="step"><div class="num">1</div><div><h3>要完整的四条提示词</h3><div class="prompt">根据两张成图，分别给我：两条中文视频提示词、两条 OMNI Flash 英文提示词；每条标明推荐秒数和运镜。</div><p>每张成图对应一条中文和一条英文，共四条。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="四条视频提示词"><rect x="32" y="36" width="116" height="57" rx="11" class="soft-b"/><rect x="182" y="36" width="116" height="57" rx="11" class="soft-g"/><rect x="32" y="117" width="116" height="57" rx="11" class="soft-b"/><rect x="182" y="117" width="116" height="57" rx="11" class="soft-g"/><text x="67" y="70" class="svgtext">视频1 中文</text><text x="202" y="70" class="svgtext">视频1 OMNI</text><text x="67" y="151" class="svgtext">视频2 中文</text><text x="202" y="151" class="svgtext">视频2 OMNI</text></svg></div></article>
+      <article class="step"><div class="num">2</div><div><h3>按你现在的动作标准发送</h3><div class="prompt">人物使用中幅度动作，必须有向前、后退或斜向走动位移，不要全程原地摆姿势；优先加入一个商品展示动作，生活感动作每批最多一个；全部使用中等跟随运镜，通常推荐 8 秒。</div><p>讲人话：人要真的走起来并展示商品，但不要跑、跳、旋转或大甩手。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="人物走动和中等跟随"><path class="draw" d="M93 50c4-22 35-22 39 0M112 70l-16 48 25 20M105 91l30 21M96 118l-20 48M121 138l17 36"/><path class="draw-g" d="M153 106h104m-20-20 20 20-20 20"/><path class="draw-g" d="M173 140c30 21 60 21 88 0"/><text x="174" y="82" class="svgtext">中等跟随</text></svg></div></article>
+      <div class="grid2">
+        <div class="info"><h3>人物动作</h3><p>向前走 2–3 步、斜向移动一步、轻微侧身 20–35°。幅度中等，不原地踏步。</p></div>
+        <div class="info"><h3>单手动作</h3><p>主力使用整理领口、顺衣摆／裤侧、捏面料、理袖口、扫面料、勾包带或拍真实口袋。捏面料默认只展示厚度、垂坠或质感；只有产品图或资料明确支持弹力时才展示弹力。自然挥手、撩发、整理衣领／项链或轻触下巴属于生活感动作，每批最多一个。拿手机的手不能放开。</p></div>
+        <div class="info"><h3>10个条件型品类动作</h3><p>针织罗纹、纽扣、拉链、领口内搭、下摆内搭、肩带、袋口、褶裥、适合轻抖的衣摆、头巾垂坠。每条最多使用一个；对应细节不清楚就不用，绝不凭空添加。</p></div>
+        <div class="info"><h3>中等跟随</h3><p>这是镜头动作：同步跟随走动，可推进 10–15% 或小幅横向跟随。</p></div>
+        <div class="info"><h3>Kaftan 限制</h3><p>下摆离地 1–2 厘米，遮住脚踝，只露鞋头；动作中不能缩短、抬起或拖地。</p></div>
+      </div>
+      <div class="rules"><span>动作库28个</span><span>18核心＋10条件型</span><span>条件型每条≤1</span><span>细节不存在就跳过</span><span>手机全程挡脸</span><span>不能全程原地</span><span>中幅度人物动作</span><span>中等跟随</span><span>通常 8 秒</span><span>展示型动作主力</span><span>生活感每批≤1</span><span>淘汰V／OK／数字／摇滚／大爱心／点镜面</span><span>无背面图不转身</span></div>
+    </section>
+
+    <section class="wrap section" id="batch">
+      <div class="section-head"><h2>四、批量生成：多件产品共用模特和场景</h2><p>先用 2–3 件测试。确认产品、人物和场景都稳定后，再处理全部商品。</p></div>
+      <div class="grid2">
+        <div class="info"><h3>建议输入目录</h3><div class="tree">batch-input\
+├── model.png
+├── scene.png
+└── products\
+    ├── SKU-001.jpg
+    ├── SKU-002.jpg
+    └── SKU-003.jpg</div></div>
+        <div class="info"><h3>建议输出目录</h3><div class="tree">output\mirror-selfies\
+├── SKU-001\
+│   ├── pose-1.png
+│   └── pose-2.png
+└── SKU-002\
+    ├── pose-1.png
+    └── pose-2.png</div></div>
+      </div>
+      <article class="step"><div class="num">批</div><div><h3>把三个路径发给 Codex</h3><div class="prompt">产品文件夹：C:\...\batch-input\products<br>模特图：C:\...\batch-input\model.png<br>场景图：C:\...\batch-input\scene.png<br>使用 $generate-mirror-selfies，每件产品生成两张，保存到 output\mirror-selfies。</div><p>产品文件名就是货号。输出时按货号建子文件夹，最容易找。</p></div><div class="art"><svg viewBox="0 0 330 210" role="img" aria-label="批量队列"><path class="draw" d="M32 49h92l13 14h35v119H32zM58 91h85M58 119h85M58 147h85"/><path class="draw-g" d="M190 115h36m-12-12 12 12-12 12"/><rect x="242" y="40" width="54" height="61" rx="9" class="soft-g"/><rect x="242" y="119" width="54" height="61" rx="9" class="soft-g"/><path class="draw-g" d="M257 64h22l7 26h-36zM257 143h22l7 26h-36z"/></svg></div></article>
+    </section>
+
+    <section class="wrap section" id="commands">
+      <div class="section-head"><h2>五、常用指令：直接复制</h2><p>不需要背。找到对应情况，复制后改产品名称或要求即可。</p></div>
+      <div class="commands">
+        <div class="command"><b>① 安装后启动技能</b><code>使用 $generate-mirror-selfies</code></div>
+        <div class="command"><b>② 生成完整整套</b><code>使用 $generate-mirror-selfies，根据我上传的产品图、模特图和场景图，生成对镜自拍整套。</code></div>
+        <div class="command"><b>③ 只生成两张图片</b><code>使用 $generate-mirror-selfies，生成2张拍法①对镜自拍图，不生成视频提示词。</code></div>
+        <div class="command"><b>④ 图片完成后生成视频提示词</b><code>使用 $generate-mirror-selfies，根据刚生成的2张对镜自拍图，分别输出视频提示词：2条可灵3.0中文提示词＋2条OMNI Flash英文提示词。动作自然轮换，默认使用中大幅度人物动作和中大幅度跟随运镜；没有背面参考时不得转身，只能侧身且不超过45度。</code></div>
+        <div class="command"><b>⑤ 默认中大幅度（推荐）</b><code>根据这张首帧生成视频提示词：人物使用中大幅度自然动作，包含清楚的真实走动位移；镜头使用中大幅度同步跟随。保持手机挡脸、完整全身、商品、镜子与场景不变。</code></div>
+        <div class="command"><b>⑥ 大幅度测试</b><code>根据这张首帧生成大幅度测试视频提示词：最多向前走三大步，再做一次明显侧向或斜向位移，镜头明显推近、横向跟随并平稳拉远。正常生活速度；禁止跑跳、旋转、环绕运镜和展示未知背面。</code></div>
+        <div class="command"><b>⑦ OMNI Flash 大幅度英文</b><code>Use the uploaded image as the exact first frame. Create a large-movement mirror-selfie video prompt with up to three long natural steps, one pronounced diagonal or lateral step, and large synchronized push-in, lateral tracking and controlled pull-back. Keep the phone fully covering the face and preserve the full body, product, mirror, scene and reflection. No running, jumping, spinning, orbiting or unsupported back view.</code></div>
+        <div class="command"><b>⑧ 中等幅度稳定模式</b><code>根据这张首帧生成中等幅度稳定版视频提示词：只用1–2步自然位移、一个商品展示手势和中等跟随，优先保证服装、手指、镜子和倒影稳定。</code></div>
+        <div class="command"><b>最短日常口令</b><code>生成对镜自拍整套</code></div>
+        <div class="command"><b>只补一张</b><code>沿用同一模特、同一产品和同一场景，再补生成 1 张；只更换安全站姿。</code></div>
+        <div class="command"><b>Kaftan 超长及地</b><code>Kaftan 加长至几乎及地，下摆离地约 1–2 厘米，完全遮住脚踝，只露鞋头，不拖地；保留原版型、花纹和前中部弧形下摆。</code></div>
+        <div class="command"><b>四条视频提示词</b><code>根据两张成图，分别给我两条中文视频提示词和两条 OMNI Flash 英文提示词；全部使用中幅度人物动作、真实走动位移、一个自然单手手势、中等跟随运镜，并标明推荐秒数。</code></div>
+        <div class="command"><b>只要一条 OMNI 英文</b><code>根据这张首帧，给我一条 OMNI Flash 英文视频提示词：中幅度人物动作，必须走动位移，不要全程原地；一个自然单手手势；中等跟随；推荐 8 秒。</code></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="check">
+      <div class="section-head"><h2>六、交图前检查</h2><p>看到错误就直接指出，不需要解释专业术语。</p></div>
+      <div class="grid3">
+        <div class="info"><h3>产品</h3><p>颜色、花纹、领口、袖子、长度和穿法有没有变。</p></div>
+        <div class="info"><h3>人物</h3><p>同一人、同一肤色和发型；手机是否遮住全部五官。</p></div>
+        <div class="info"><h3>构图</h3><p>9:16，完整头部到鞋子；不能裁脚、拉长腿或多手指。</p></div>
+        <div class="info"><h3>场景</h3><p>家具、墙色、镜框、倒影和光线是否一致。</p></div>
+        <div class="info"><h3>服装规则</h3><p>无口袋不插袋；无背面图不展示背面；供应商品不能被重设计。</p></div>
+        <div class="info"><h3>视频</h3><p>必须有走动位移；手机不离脸；运镜中等跟随；动作不夸张。</p></div>
+      </div>
+    </section>
+
+    <section class="wrap finish">
+      <div><h2>记住这一句就能开始</h2><p>先上传产品、模特、场景三类图片。</p></div>
+      <code>使用 $generate-mirror-selfies，生成对镜自拍整套。</code>
+    </section>
+  </main>
+  <footer class="wrap">对镜自拍安装和详细使用教程 · 纯中文 · 单文件离线版</footer>
+
+  <script>
+    (() => {
+      const movie=document.querySelector(".movie");
+      const scenes=[...document.querySelectorAll(".scene")];
+      const dots=[...document.querySelectorAll(".timeline button")];
+      const play=document.getElementById("play");
+      const replay=document.getElementById("replay");
+      const counter=document.querySelector(".counter");
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const delay=4800;
+      let index=0,playing=!reduced,timer=null;
+      if(reduced) movie.classList.add("reduced","paused");
+
+      function render(next){
+        index=(next+scenes.length)%scenes.length;
+        scenes.forEach((scene,i)=>{
+          const active=i===index;
+          scene.classList.toggle("active",active);
+          scene.setAttribute("aria-hidden",String(!active));
+          if(active) scene.querySelector(".caption").textContent=scene.dataset.caption;
+        });
+        dots.forEach((dot,i)=>{
+          dot.classList.toggle("done",i<index);
+          dot.classList.toggle("active",i===index);
+          dot.setAttribute("aria-current",i===index?"step":"false");
+        });
+        counter.textContent=`${index+1} / ${scenes.length}`;
+      }
+      function stop(){if(timer){clearTimeout(timer);timer=null}}
+      function schedule(){
+        stop();
+        if(playing&&!reduced) timer=setTimeout(()=>{render(index+1);schedule()},delay);
+      }
+      function setPlaying(value){
+        playing=value&&!reduced;
+        movie.classList.toggle("paused",!playing);
+        play.textContent=playing?"暂停":"播放";
+        play.setAttribute("aria-label",playing?"暂停动画":"播放动画");
+        schedule();
+      }
+      play.addEventListener("click",()=>setPlaying(!playing));
+      replay.addEventListener("click",()=>{render(0);setPlaying(true)});
+      dots.forEach((dot,i)=>dot.addEventListener("click",()=>{render(i);schedule()}));
+      document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else schedule()});
+      render(0);
+      if(reduced){
+        play.textContent="播放";
+        play.setAttribute("aria-label","播放动画");
+        play.disabled=true;
+      }
+      schedule();
+    })();
+  </script>
+</body>
+</html>

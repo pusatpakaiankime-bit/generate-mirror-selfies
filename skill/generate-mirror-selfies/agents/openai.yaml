@@ -1,0 +1,7 @@
+interface:
+  display_name: "生成对镜自拍"
+  short_description: "根据产品、模特和场景图生成两张手机挡脸全身对镜自拍图"
+  default_prompt: "使用 $generate-mirror-selfies 根据产品图、模特图和场景图生成两张手机挡脸全身对镜自拍。"
+
+policy:
+  allow_implicit_invocation: true
