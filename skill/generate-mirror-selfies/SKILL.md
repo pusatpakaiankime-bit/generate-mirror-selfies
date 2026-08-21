@@ -59,8 +59,10 @@ If all three references are present, proceed without asking questions. If one is
 - Preserve the normal default: exactly two shot-type-① images. Never replace either default image with shot type ③.
 - When the user explicitly requests shot type ③, generate exactly one additional separate image unless they specify another count.
 - Reuse the approved outfit, model, scene, mirror, lighting and camera geometry from the latest shot-type-① master image. Change only the pose, phone position and permitted face visibility.
-- Pose the body diagonally at about 45 degrees while staying within the supported front/three-quarter product angle. Do not reveal the back when no back reference exists.
-- Move the phone slightly off-centre so it still covers about half of the face. Reveal only the other half-face and a clean side-profile contour; do not reveal the complete frontal face.
+- Pose the body at a front three-quarter angle of about 45 degrees and never beyond 45 degrees. Keep the head slightly lowered, chin gently tucked and gaze toward the side-front distance, with a relaxed natural expression. Do not reveal the back when no back reference exists.
+- Hold the phone beside the face so it covers part of the face while revealing only one eye, the nose-bridge/profile line, one cheek and the jawline on the opposite side. Do not fully hide the face and do not reveal the complete frontal face.
+- Use the free hand in a real pocket only when that pocket is visible or otherwise supported. Otherwise lightly hold the hem or waist, or let the hand relax naturally.
+- Preserve the supplied scene lighting. Use soft side light only when compatible with that scene; never invent a window or replace the original lighting setup.
 - Keep the complete head, full outfit and shoes visible. Preserve the same adult model identity, natural facial structure and skin texture without beautifying into another person.
 - Label the output `拍法③（45°侧脸·半张脸）· AI生成`.
 - Do not include the optional image in the standard two-image batch count or automatically create a video prompt for it. Generate its video prompt only when explicitly requested.
@@ -84,7 +86,7 @@ Before accepting each result, verify:
 - Product category, cut, silhouette, length, fit, colour, seams, panels, print, trim, fasteners, fabric and wearing method match the reference.
 - The same adult model identity, skin tone, body proportions and hair appear in both outputs.
 - The scene layout, object positions, palette and lighting follow the scene reference.
-- For default shot type ①, the phone hides all facial features while the complete head, hairstyle and body remain visible. For explicitly requested shot type ③ only, the phone covers about half the face and reveals only the other half-face plus side-profile contour.
+- For default shot type ①, the phone hides all facial features while the complete head, hairstyle and body remain visible. For explicitly requested shot type ③ only, the phone sits beside the face and reveals just one eye, the nose/profile line, one cheek and the jawline.
 - The full outfit and shoes are in frame and feet are not cropped. Exception: for a near-floor-length Kaftan, show only the shoe tips while keeping the hem 1–2 cm above the floor and the ankles fully covered.
 - The mirror, phone, body and reflection are physically coherent.
 - No unsupported back view, invented pocket, extra limb, malformed hand, warped mirror, floating phone, excessive leg length, watermark or added text appears.
