@@ -1,6 +1,6 @@
 ---
 name: generate-mirror-selfies
-description: "Generate exactly two photorealistic full-body mirror-selfie images from garment/product, model and room/scene references, with an optional complete video-prompt workflow. Use for 对镜自拍、手机挡脸自拍、模特上身图、服装试穿图、电商穿搭图、mirror selfies, 生成对镜自拍整套, Kling Chinese video prompts, or OMNI Flash English video prompts. Both images use shot type ① with the phone covering the face while preserving the garment, model identity and scene."
+description: "Generate exactly two default photorealistic full-body shot-type-① mirror selfies from garment/product, model and room/scene references, with an optional explicitly requested shot-type-③ 45-degree half-face add-on and an optional video-prompt workflow. Use for 对镜自拍、手机挡脸自拍、45°侧脸、拍法③、模特上身图、服装试穿图、电商穿搭图、mirror selfies, 生成对镜自拍整套, Kling Chinese video prompts, or OMNI Flash English video prompts."
 ---
 
 # Generate Two Mirror Selfies
@@ -20,7 +20,8 @@ Use these fixed user-approved overrides:
 - Generate exactly two separate final images unless the user explicitly asks to add or regenerate only one image.
 - Use shot type ① (手机挡脸·全身) for both images.
 - Do not show an A/B/C/D menu.
-- Do not produce shot types ②, ③ or ④.
+- Do not produce shot types ② or ④.
+- Do not produce shot type ③ by default. Generate it only when the user explicitly requests `新增1张拍法③`, `45°侧脸`, `半张脸＋侧脸轮廓`, or equivalent wording.
 - Do not output generic multilingual image-prompt blocks. For the complete workflow, output the Chinese and OMNI Flash English video prompts required by `video-prompt-rules.md`.
 - Do not generate trend variants, collages, four frames or TikTok copy.
 - Treat video prompts as an optional workflow triggered by `生成对镜自拍整套` or another explicit request.
@@ -53,6 +54,19 @@ If all three references are present, proceed without asking questions. If one is
 10. Show both completed images and label them as AI-generated.
 11. If the user requested the complete workflow, inspect each finished image as its own first frame and produce four video prompts: one Chinese prompt and one OMNI Flash English prompt for Video 1/Image 1, then one Chinese prompt and one OMNI Flash English prompt for Video 2/Image 2. Follow `video-prompt-rules.md`. Do not connect to a video model.
 
+## Optional shot type ③ add-on — explicit request only
+
+- Preserve the normal default: exactly two shot-type-① images. Never replace either default image with shot type ③.
+- When the user explicitly requests shot type ③, generate exactly one additional separate image unless they specify another count.
+- Reuse the approved outfit, model, scene, mirror, lighting and camera geometry from the latest shot-type-① master image. Change only the pose, phone position and permitted face visibility.
+- Pose the body at a front three-quarter angle of about 45 degrees and never beyond 45 degrees. Keep the head slightly lowered, chin gently tucked and gaze toward the side-front distance, with a relaxed natural expression. Do not reveal the back when no back reference exists.
+- Hold the phone beside the face so it covers part of the face while revealing only one eye, the nose-bridge/profile line, one cheek and the jawline on the opposite side. Do not fully hide the face and do not reveal the complete frontal face.
+- Use the free hand in a real pocket only when that pocket is visible or otherwise supported. Otherwise lightly hold the hem or waist, or let the hand relax naturally.
+- Preserve the supplied scene lighting. Use soft side light only when compatible with that scene; never invent a window or replace the original lighting setup.
+- Keep the complete head, full outfit and shoes visible. Preserve the same adult model identity, natural facial structure and skin texture without beautifying into another person.
+- Label the output `拍法③（45°侧脸·半张脸）· AI生成`.
+- Do not include the optional image in the standard two-image batch count or automatically create a video prompt for it. Generate its video prompt only when explicitly requested.
+
 ## User-approved v6.9 defaults
 
 - Use medium-large natural character motion by default, with clearly visible forward, backward, diagonal or lateral displacement. Keep normal everyday speed and believable balance.
@@ -72,7 +86,7 @@ Before accepting each result, verify:
 - Product category, cut, silhouette, length, fit, colour, seams, panels, print, trim, fasteners, fabric and wearing method match the reference.
 - The same adult model identity, skin tone, body proportions and hair appear in both outputs.
 - The scene layout, object positions, palette and lighting follow the scene reference.
-- The phone hides all facial features while the complete head, hairstyle and body remain visible.
+- For default shot type ①, the phone hides all facial features while the complete head, hairstyle and body remain visible. For explicitly requested shot type ③ only, the phone sits beside the face and reveals just one eye, the nose/profile line, one cheek and the jawline.
 - The full outfit and shoes are in frame and feet are not cropped. Exception: for a near-floor-length Kaftan, show only the shoe tips while keeping the hem 1–2 cm above the floor and the ankles fully covered.
 - The mirror, phone, body and reflection are physically coherent.
 - No unsupported back view, invented pocket, extra limb, malformed hand, warped mirror, floating phone, excessive leg length, watermark or added text appears.
