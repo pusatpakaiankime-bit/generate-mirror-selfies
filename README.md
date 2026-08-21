@@ -1,4 +1,4 @@
-# Generate Mirror Selfies for Codex · v6.9
+# Generate Mirror Selfies for Codex · v6.10
 
 一套可安装到 Codex 的对镜自拍技能：上传产品图、模特图和场景图，生成两张手机挡脸、完整全身的拍法①对镜自拍图，并可继续输出可灵 3.0 与 OMNI Flash 视频提示词。
 
@@ -19,6 +19,7 @@
 - 可为两张成图输出4条视频提示词：2条可灵中文＋2条 OMNI Flash 英文。
 - 28个有效动作：18个核心动作＋10个有条件的品类专属动作。
 - 三档视频幅度：中等稳定、中大幅度默认、大幅度测试。
+- 新增独立可选拍法③：身体斜转约45°，手机遮住约半张脸，露出另一半脸和侧脸轮廓；不会影响默认两张拍法①。
 
 ## 一键安装（Windows）
 
@@ -83,6 +84,20 @@ OMNI Flash English：
 Use the uploaded image as the exact first frame. Create a large-movement mirror-selfie video prompt with up to three long natural steps, one pronounced diagonal or lateral step, and large synchronized tracking. Preserve the phone-covered face, full body, product, mirror, scene and reflection. No running, jumping, spinning, orbiting or unsupported back view.
 ```
 
+## 可选拍法③（不会影响默认流程）
+
+默认仍然生成两张拍法①。只有明确发送下面的指令，才会额外增加一张拍法③：
+
+```text
+使用 $generate-mirror-selfies，沿用刚才两张成图的同一产品、模特、穿搭、场景和镜子，新增1张拍法③：身体斜转约45°，手机稍微移到脸部一侧并遮住约半张脸，只露出另一半脸和清晰侧脸轮廓；保持完整头部、全身和鞋子入镜，不展示商品背面。
+```
+
+英文指令：
+
+```text
+Use $generate-mirror-selfies. Using the latest approved shot-type-① image as the master reference, add exactly one shot-type-③ image. Turn the body diagonally by about 45 degrees and move the phone slightly off-centre so it covers approximately half of the face, revealing only the other half-face and a clean side-profile contour. Preserve the same product, model, outfit, room, mirror, lighting and full-body framing. Do not reveal the back.
+```
+
 ## 教程
 
 - [详细安装和使用教程（中文）](docs/详细安装和使用教程.html)
@@ -100,5 +115,4 @@ Use the uploaded image as the exact first frame. Create a large-movement mirror-
 
 ## Version
 
-v6.9 · 2026-08-21
-
+v6.10 · 2026-08-21
